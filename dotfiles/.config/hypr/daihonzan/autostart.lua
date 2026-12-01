@@ -4,6 +4,7 @@ hl.on('hyprland.start', function()
     hl.exec_cmd('hyprpaper')
     hl.exec_cmd('sleep 2 && ~/.local/bin/set-random-wallpaper')
     hl.exec_cmd('ashell')
+    hl.exec_cmd('flameshot')
 
     -- themes
     hl.exec_cmd('gsettings set org.gnome.desktop.interface font-name "Signika Regular 10"')
