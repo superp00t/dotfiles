@@ -61,7 +61,6 @@ yay -S --needed --noconfirm \
 	mmv \
     ashell-git \
     jellyfin-tui \
-    waypaper
 
 # flatpaks
 
