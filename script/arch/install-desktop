@@ -17,6 +17,8 @@ sudo pacman -S --needed --noconfirm \
 	git \
 	base-devel \
     cmake \
+    clang \
+    mingw-w64-gcc \
 	rsync \
 	keyd \
     alacritty \
