@@ -64,6 +64,27 @@ yay -S --needed --noconfirm \
     win11fonts-auto \
     osxcross-git
 
+# install Arch Linux packages directly from Git repositories
+# using a rather janky method
+
+install-jank-package() {
+    ORIGINAL_DIR=$(pwd)
+    PKG_NAME=$1
+    PKG_URL=$2
+    mkdir -p $HOME/jank-packages
+    PKG_DIR=$HOME/jank-packages/$PKG_NAME
+    git clone $PKG_URL $PKG_DIR || git -C $PKG_DIR pull
+    if [ $? -ne 0 ]; then
+        return 1
+    fi
+    cd $PKG_DIR
+    makepkg -si --noconfirm
+    cd $ORIGINAL_DIR
+    return 0
+}
+
+install-jank-package demumble https://forge.ikrypto.club/phaneron/demumble-git
+
 # flatpaks
 
 flatpak install -y com.usebottles.bottles
