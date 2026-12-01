@@ -41,6 +41,7 @@ sudo pacman -S --needed --noconfirm \
     gimp \
     signal-desktop \
     thunar \
+    yazi \
     gnome-keyring \
     flameshot \
     qutebrowser \
