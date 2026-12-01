@@ -4,6 +4,7 @@ local filemanager = 'thunar'
 local menu = 'hyprlauncher'
 local chudbrowser = 'qutebrowser'
 local musicplayer = 'jellyfin-tui'
+local screenshooter = 'flameshot gui'
 
 -- see https://wiki.hypr.land/configuring/core/binds/ for more
 
@@ -131,3 +132,6 @@ hl.bind(
 
 -- Switch to a new random wallpaper
 hl.bind(modkey .. ' + Print', hl.dsp.exec_cmd('~/.local/bin/set-random-wallpaper'))
+
+-- Open screenshoooooter :o
+hl.bind('Print', hl.dsp.exec_cmd(screenshooter))
