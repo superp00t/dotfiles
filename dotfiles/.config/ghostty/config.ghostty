@@ -1,5 +1,7 @@
 # vi: ft=conf :
 
+confirm-close-surface = false
+
 shell-integration-features = ssh-terminfo
 
 # set font
