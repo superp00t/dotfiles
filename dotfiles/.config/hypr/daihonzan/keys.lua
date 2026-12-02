@@ -1,6 +1,6 @@
 local modkey = 'SUPER' -- Sets "Windows" key as main modifier
 local terminal = 'ghostty'
-local filemanager = 'thunar'
+local filemanager = 'ghostty -e yazi'
 local menu = 'hyprlauncher'
 local chudbrowser = 'qutebrowser'
 local musicplayer = 'jellyfin-tui'
