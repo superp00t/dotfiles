@@ -9,9 +9,9 @@ local screenshooter = 'flameshot gui'
 -- see https://wiki.hypr.land/configuring/core/binds/ for more
 
 -- Win + Enter     | open terminal
-hl.bind(modkey .. ' + return', hl.dsp.exec_cmd(terminal))
+hl.bind(modkey .. ' + RETURN', hl.dsp.exec_cmd(terminal))
 -- Win + w         | open chud browser
-hl.bind(modkey .. ' + w', hl.dsp.exec_cmd(chudbrowser))
+hl.bind(modkey .. ' + W', hl.dsp.exec_cmd(chudbrowser))
 -- Win + q         | close window
 hl.bind(modkey .. ' + Q', hl.dsp.window.close())
 -- Win + Shift + q | quit hyprland
@@ -21,34 +21,34 @@ hl.bind(modkey .. ' + E', hl.dsp.exec_cmd(filemanager))
 hl.bind(modkey .. ' + V', hl.dsp.window.float({ action = 'toggle' }))
 hl.bind(modkey .. ' + R', hl.dsp.exec_cmd(menu))
 hl.bind(modkey .. ' + P', hl.dsp.window.pseudo())
-hl.bind(modkey .. ' + M', hl.dsp.layout('togglesplit')) -- dwindle only
+hl.bind(modkey .. ' + CTRL + S', hl.dsp.layout('togglesplit')) -- dwindle only
 
 -- Move focus with modkey + arrow keys
-hl.bind(modkey .. ' + left', hl.dsp.focus({ direction = 'left' }))
-hl.bind(modkey .. ' + right', hl.dsp.focus({ direction = 'right' }))
-hl.bind(modkey .. ' + up', hl.dsp.focus({ direction = 'up' }))
-hl.bind(modkey .. ' + down', hl.dsp.focus({ direction = 'down' }))
--- Move focus between tiles (hjkl)
+hl.bind(modkey .. ' + LEFT', hl.dsp.focus({ direction = 'left' }))
+hl.bind(modkey .. ' + RIGHT', hl.dsp.focus({ direction = 'right' }))
+hl.bind(modkey .. ' + UP', hl.dsp.focus({ direction = 'up' }))
+hl.bind(modkey .. ' + DOWN', hl.dsp.focus({ direction = 'down' }))
+-- Move focus between tiles
 hl.bind(modkey .. ' + H', hl.dsp.focus({ direction = 'left' }))
 hl.bind(modkey .. ' + J', hl.dsp.focus({ direction = 'down' }))
 hl.bind(modkey .. ' + K', hl.dsp.focus({ direction = 'up' }))
 hl.bind(modkey .. ' + L', hl.dsp.focus({ direction = 'right' }))
--- Move/swap the active tile position (Shift + hjkl)
-hl.bind(modkey .. ' + SHIFT + H', hl.dsp.window.move({ direction = 'left' }))
-hl.bind(modkey .. ' + SHIFT + J', hl.dsp.window.move({ direction = 'down' }))
-hl.bind(modkey .. ' + SHIFT + K', hl.dsp.window.move({ direction = 'up' }))
-hl.bind(modkey .. ' + SHIFT + L', hl.dsp.window.move({ direction = 'right' }))
--- Resize the focused window by 10
-hl.bind(modkey .. ' + Tab + l', hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
-hl.bind(modkey .. ' + Tab + h', hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
-hl.bind(modkey .. ' + Tab + k', hl.dsp.window.resize({ x = 0, y = -10, relative = true }), { repeating = true })
-hl.bind(modkey .. ' + Tab + j', hl.dsp.window.resize({ x = 0, y = 10, relative = true }), { repeating = true })
+-- Move/swap the active tile position
+hl.bind(modkey .. ' + CTRL + H', hl.dsp.window.move({ direction = 'left' }))
+hl.bind(modkey .. ' + CTRL + J', hl.dsp.window.move({ direction = 'down' }))
+hl.bind(modkey .. ' + CTRL + K', hl.dsp.window.move({ direction = 'up' }))
+hl.bind(modkey .. ' + CTRL + L', hl.dsp.window.move({ direction = 'right' }))
+-- Resize the focused tile by 10
+hl.bind(modkey .. ' + SHIFT + H', hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
+hl.bind(modkey .. ' + SHIFT + J', hl.dsp.window.resize({ x = 0, y = 10, relative = true }), { repeating = true })
+hl.bind(modkey .. ' + SHIFT + K', hl.dsp.window.resize({ x = 0, y = -10, relative = true }), { repeating = true })
+hl.bind(modkey .. ' + SHIFT + L', hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
 
 -- Minimize: send the focused window to a hidden special workspace
-hl.bind('SUPER + N', hl.dsp.window.move({ workspace = 'special:scratch', follow = false }))
+hl.bind(modkey .. ' + N', hl.dsp.window.move({ workspace = 'special:scratch', follow = false }))
 
 -- Pop the focused window out of special:minimized into the current workspace
-hl.bind('SUPER + SHIFT + N', function()
+hl.bind(modkey .. ' + M', function()
     local hidden = hl.get_workspace_windows('special:scratch')
     local pick = hidden and hidden[#hidden]
     if not pick then return end
@@ -61,7 +61,7 @@ hl.bind('SUPER + SHIFT + N', function()
 end)
 
 -- Show/hide the minimized windows
-hl.bind('SUPER + B', hl.dsp.workspace.toggle_special('scratch'))
+-- hl.bind('SUPER + B', hl.dsp.workspace.toggle_special('scratch'))
 
 hl.bind('SUPER + F', hl.dsp.window.fullscreen({ mode = 'maximized', action = 'toggle' }))
 
@@ -75,15 +75,15 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(modkey .. ' + S', hl.dsp.workspace.toggle_special('magic'))
-hl.bind(modkey .. ' + SHIFT + S', hl.dsp.window.move({ workspace = 'special:magic' }))
+-- hl.bind(modkey .. ' + S', hl.dsp.workspace.toggle_special('magic'))
+-- hl.bind(modkey .. ' + SHIFT + S', hl.dsp.window.move({ workspace = 'special:magic' }))
 
--- Scroll through existing workspaces with modkey + Page Up/Page Down
-hl.bind(modkey .. ' + page_up', hl.dsp.focus({ workspace = 'e-1' }))
-hl.bind(modkey .. ' + page_down', hl.dsp.focus({ workspace = 'e+1' }))
--- Scroll through existing workspaces with modkey + [ / ]
-hl.bind(modkey .. ' + bracketright', hl.dsp.focus({ workspace = 'e+1' }))
-hl.bind(modkey .. ' + bracketleft', hl.dsp.focus({ workspace = 'e-1' }))
+-- Scroll through existing workspaces with modkey + JK
+hl.bind(modkey .. ' + TAB + J', hl.dsp.focus({ workspace = 'e-1' }))
+hl.bind(modkey .. ' + TAB + K', hl.dsp.focus({ workspace = 'e+1' }))
+-- Scroll through workspace IDs with modkey + HL
+hl.bind(modkey .. ' + TAB + H', hl.dsp.focus({ workspace = 'r-1' }))
+hl.bind(modkey .. ' + TAB + L', hl.dsp.focus({ workspace = 'r+1' }))
 -- Scroll through existing workspaces with modkey + scroll up/scroll down
 hl.bind(modkey .. ' + mouse_up', hl.dsp.focus({ workspace = 'e-1' }))
 hl.bind(modkey .. ' + mouse_down', hl.dsp.focus({ workspace = 'e+1' }))
