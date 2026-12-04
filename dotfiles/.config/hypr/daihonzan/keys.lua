@@ -130,6 +130,16 @@ hl.bind(
     hl.dsp.exec_cmd('playerctl next --player=' .. musicplayer .. ' || playerctl next'),
     { locked = true })
 
+-- control volume with keypad up/down
+hl.bind(
+    'KP_Up',
+    hl.dsp.exec_cmd('playerctl volume --player=' .. musicplayer .. ' 0.05+ || playerctl volume 0.05+'),
+    { locked = true, repeating = true })
+hl.bind(
+    'KP_Down',
+    hl.dsp.exec_cmd('playerctl volume --player=' .. musicplayer .. ' 0.05- || playerctl volume 0.05-'),
+    { locked = true, repeating = true })
+
 -- hl.bind('XF86AudioPlay', hl.dsp.exec_cmd('playerctl play-pause'), { locked = true })
 -- hl.bind('XF86AudioPrev', hl.dsp.exec_cmd('playerctl previous'), { locked = true })
 
