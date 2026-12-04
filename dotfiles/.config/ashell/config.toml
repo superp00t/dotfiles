@@ -2,3 +2,40 @@
 left = [ "Workspaces" ]
 center = [ "WindowTitle" ]
 right = [ "Tray", [ "Tempo", "Privacy", "Settings" ] ]
+
+[appearance]
+font_name = "Signika Light"
+scale_factor = 1.0
+
+opacity = 1.0
+
+success_color = "#00ff7f"
+warning_color = "#ffd400"
+danger_color  = "#ff3b3b"
+text_color    = "#ffffff"
+
+workspace_colors = [ "#ffffff", "#ffd400", "#00e5ff" ]
+
+[appearance.primary_color]
+base = "#ffffff"
+text = "#000000"
+
+[appearance.background_color]
+base   = "#000000"
+weak   = "#0d0d0d"
+strong = "#2a2a2a"
+
+[appearance.bar]
+surface = "solid"   # one continuous bar instead of floating islands
+radius  = "none"    # square corners
+margin  = "none"         # no gap between the bar and the screen edge
+padding = "none"
+
+[appearance.modules.default]
+radius = "none"
+
+[appearance.modules.group]
+radius = "none"
+
+[appearance.modules.workspaces]
+radius = "none"
