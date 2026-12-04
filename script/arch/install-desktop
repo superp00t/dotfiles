@@ -14,6 +14,7 @@ sudo pacman -S --needed --noconfirm \
     sshfs \
 	zsh \
     fzf \
+    jq \
 	git \
 	base-devel \
     cmake \
