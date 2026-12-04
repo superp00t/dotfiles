@@ -42,3 +42,12 @@ hl.window_rule({
     move  = '20 monitor_h-120',
     float = true,
 })
+
+hl.window_rule({
+    match = { class = '^(window-switcher)$' },
+    float = true,
+    center = true,
+    stay_focused = true,
+    pin = true,
+    border_size = 0
+})
