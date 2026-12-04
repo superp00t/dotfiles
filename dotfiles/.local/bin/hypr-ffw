@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# Outer part: open the floating terminal, then focus whatever was chosen
+if [ "$1" != "--picker" ]; then
+  tmp=$(mktemp)
+  foot --app-id=window-switcher --window-size-chars=90x14 "$0" --picker "$tmp"
+  addr=$(<"$tmp"); rm -f "$tmp"
+  [ -n "$addr" ] && hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })"
+  exit 0
+fi
+
+# Inner part: runs inside the terminal
+out=$2
+normal_keys='j,k,g,G,q,i'
+
+hyprctl clients -j | jq -r '
+  [.[] | select(.mapped and .workspace.id != -1 and .class != "window-switcher")]
+  | sort_by(.focusHistoryID)
+  | .[] | "\(.address)\t[\(.workspace.name)] \(.class) — \(.title)"' \
+| fzf --disabled --layout=reverse --info=hidden --prompt='normal> ' \
+      --delimiter='\t' --with-nth=2.. \
+      --bind "j:down,k:up,g:first,G:last,q:abort" \
+      --bind "i:enable-search+change-prompt(insert> )+unbind($normal_keys)" \
+      --bind "esc:transform:[[ \$FZF_PROMPT == 'insert> ' ]] \
+        && echo 'disable-search+change-prompt(normal> )+rebind($normal_keys)' \
+        || echo abort" \
+| cut -f1 > "$out"

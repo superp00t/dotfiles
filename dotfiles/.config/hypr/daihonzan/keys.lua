@@ -1,7 +1,6 @@
 local modkey = 'SUPER' -- Sets "Windows" key as main modifier
 local terminal = 'ghostty'
 local filemanager = 'ghostty -e yazi'
-local menu = 'hyprlauncher'
 local chudbrowser = 'qutebrowser'
 local musicplayer = 'jellyfin-tui'
 local screenshooter = 'flameshot gui'
@@ -10,8 +9,8 @@ local screenshooter = 'flameshot gui'
 
 -- Win + Enter     | open terminal
 hl.bind(modkey .. ' + RETURN', hl.dsp.exec_cmd(terminal))
--- Win + w         | open chud browser
-hl.bind(modkey .. ' + W', hl.dsp.exec_cmd(chudbrowser))
+-- Win + b         | open chud browser
+hl.bind(modkey .. ' + B', hl.dsp.exec_cmd(chudbrowser))
 -- Win + q         | close window
 hl.bind(modkey .. ' + Q', hl.dsp.window.close())
 -- Win + Shift + q | quit hyprland
@@ -19,7 +18,8 @@ hl.bind(modkey .. ' + SHIFT + Q',
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(modkey .. ' + E', hl.dsp.exec_cmd(filemanager))
 hl.bind(modkey .. ' + V', hl.dsp.window.float({ action = 'toggle' }))
-hl.bind(modkey .. ' + R', hl.dsp.exec_cmd(menu))
+hl.bind(modkey .. ' + R', hl.dsp.exec_cmd('fuzzel'))
+hl.bind(modkey .. ' + W', hl.dsp.exec_cmd('~/.local/bin/hypr-ffw'))
 hl.bind(modkey .. ' + P', hl.dsp.window.pseudo())
 hl.bind(modkey .. ' + CTRL + S', hl.dsp.layout('togglesplit')) -- dwindle only
 
