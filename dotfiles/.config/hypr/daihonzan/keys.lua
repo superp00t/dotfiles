@@ -87,6 +87,9 @@ hl.bind(modkey .. ' + TAB + L', hl.dsp.focus({ workspace = 'r+1' }))
 -- Scroll through existing workspaces with modkey + scroll up/scroll down
 hl.bind(modkey .. ' + mouse_up', hl.dsp.focus({ workspace = 'e-1' }))
 hl.bind(modkey .. ' + mouse_down', hl.dsp.focus({ workspace = 'e+1' }))
+-- Go to previous/next workspaces
+hl.bind(modkey .. ' + O', hl.dsp.focus({ workspace = 'previous' }))
+hl.bind(modkey .. ' + I', hl.dsp.focus({ workspace = 'e+1' }))
 
 -- Move/resize windows with modkey + LMB/RMB and dragging
 hl.bind(modkey .. ' + mouse:272', hl.dsp.window.drag(), { mouse = true })
