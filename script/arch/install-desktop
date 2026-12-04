@@ -35,7 +35,7 @@ sudo pacman -S --needed --noconfirm \
 	jdk-openjdk \
 	pavucontrol \
 	less \
-    hyprlauncher \
+    fuzzel \
     hyprpaper \
     hyprpolkitagent \
     imv \
