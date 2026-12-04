@@ -4,6 +4,9 @@ vim.o.exrc = true
 -- turn on relative line numbers
 vim.o.relativenumber = true
 
+-- set vim numberwidth
+vim.o.numberwidth = 2
+
 -- turn off word wrap
 vim.o.wrap = false
 
