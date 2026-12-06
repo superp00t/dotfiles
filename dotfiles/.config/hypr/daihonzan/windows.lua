@@ -47,7 +47,6 @@ hl.window_rule({
     match = { class = '^(window-switcher)$' },
     float = true,
     center = true,
-    stay_focused = true,
     pin = true,
-    border_size = 0
+    border_size = 0,
 })
