@@ -14,11 +14,11 @@ list=$2
 out=$3
 normal_keys='j,k,g,G,q,i'
 
-fzf --disabled --layout=reverse --info=hidden --prompt='n ' \
+fzf --disabled --layout=reverse --info=hidden --prompt='normal ' \
     --delimiter='\t' --with-nth=2.. \
     --bind "j:down,k:up,g:first,G:last,q:abort" \
     --bind "i:enable-search+change-prompt(insert )+unbind($normal_keys)" \
-    --bind "esc:transform:[[ \$FZF_PROMPT == 'i ' ]] \
+    --bind "esc:transform:[[ \$FZF_PROMPT == 'insert ' ]] \
       && echo 'disable-search+change-prompt(normal )+rebind($normal_keys)' \
       || echo abort" \
     < "$list" | cut -f1 > "$out"
