@@ -1,1 +1,42 @@
-:bind n findnext 1
+" hide the address bar and tab bar
+guiset gui none
+
+" stop pages from stealing focus on load
+set allowautofocus false
+
+" a homepage like this stops autofocusing the address bar
+set newtab https://noai.duckduckgo.com
+
+" force normal mode whenever a tab is entered
+autocmd TabEnter .* mode normal
+
+unbind <Space>
+
+bind / fillcmdline find
+bind ? fillcmdline find -?
+bind n findnext 1
+bind N findnext -1
+set findhighlight true
+bind <Escape> composite mode normal ; hidecmdline ; clearsearchhighlight
+
+bind <Space>t tabopen
+
+" <Space>q to close tab
+bind <Space>q tabclose
+
+" The vanilla fuzzy finder that wasn't good enough for me:
+" bind <Space>w fillcmdline taball
+bind --mode=ex <C-j> ex.next_completion
+bind --mode=ex <C-k> ex.prev_completion
+
+" <Space>w to fuzzy find a tab
+" The external fuzzy finder that allows me to switch to tabs
+" using foot and fzf:
+" 1. preload js
+jsb -r tab-switcher.js
+" 2. bind js to <Space>w
+bind <Space>w jsb show_tab_switcher()
+
+" Pretty much the same config of
+bind <Tab> tabnext
+bind <S-Tab> tabprev

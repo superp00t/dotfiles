@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Outer part: Tridactyl pipes "id<TAB>label" lines on stdin
+if [ "$1" != "--picker" ]; then
+  list=$(mktemp); tmp=$(mktemp)
+  cat > "$list"
+  foot --app-id=window-switcher --window-size-chars=90x14 "$0" --picker "$list" "$tmp"
+  cat "$tmp"; rm -f "$list" "$tmp"
+  exit 0
+fi
+
+# Inner part: runs inside the terminal
+list=$2
+out=$3
+normal_keys='j,k,g,G,q,i'
+
+fzf --disabled --layout=reverse --info=hidden --prompt='n ' \
+    --delimiter='\t' --with-nth=2.. \
+    --bind "j:down,k:up,g:first,G:last,q:abort" \
+    --bind "i:enable-search+change-prompt(insert )+unbind($normal_keys)" \
+    --bind "esc:transform:[[ \$FZF_PROMPT == 'i ' ]] \
+      && echo 'disable-search+change-prompt(normal )+rebind($normal_keys)' \
+      || echo abort" \
+    < "$list" | cut -f1 > "$out"

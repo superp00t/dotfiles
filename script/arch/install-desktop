@@ -30,6 +30,7 @@ sudo pacman -S --needed --noconfirm \
     lua-language-server \
 	firefox \
     firefox-ublock-origin \
+    firefox-tridactyl \
 	keepassxc \
 	cliphist \
 	jdk-openjdk \
@@ -64,7 +65,8 @@ yay -S --needed --noconfirm \
     ashell-git \
     jellyfin-tui \
     win11fonts-auto \
-    osxcross-git
+    osxcross-git \
+    firefox-tridactyl-native-bin
 
 # install Arch Linux packages directly from Git repositories
 # using a rather janky method
