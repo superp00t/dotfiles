@@ -13,6 +13,24 @@ fi
 out=$2
 normal_keys='j,k,g,G,q,i'
 
+for _ in $(seq 1 100); do
+  addr=$(hyprctl clients -j | jq -r '.[] | select(.class == "window-switcher") | .address')
+  [ -n "$addr" ] && break
+  sleep 0.01
+done
+[ -n "$addr" ] && hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })"
+
+# Keys with a normal-mode meaning
+used=(j k g G q i)
+# Every other printable key gets swallowed in normal mode
+ignored=(space)
+for c in {a..z} {A..Z} {0..9} '!' '@' '%' '^' '&' '*' '-' '_' '=' '+' '.' '/' '<' '>' '?' '~'; do
+  [[ " ${used[*]} " == *" $c "* ]] || ignored+=("$c")
+done
+
+ignore_binds=$(printf '%s:ignore,' "${ignored[@]}"); ignore_binds=${ignore_binds%,}
+normal_keys=$(IFS=,; echo "${used[*]},${ignored[*]}")
+
 hyprctl clients -j | jq -r '
   [.[] | select(.mapped and .workspace.id != -1 and .class != "window-switcher")]
   | sort_by(.focusHistoryID)
@@ -20,6 +38,7 @@ hyprctl clients -j | jq -r '
 | fzf --disabled --layout=reverse --info=hidden --prompt='normal ' \
       --delimiter='\t' --with-nth=2.. \
       --bind "j:down,k:up,g:first,G:last,q:abort" \
+      --bind "$ignore_binds" \
       --bind "i:enable-search+change-prompt(insert )+unbind($normal_keys)" \
       --bind "esc:transform:[[ \$FZF_PROMPT == 'insert ' ]] \
         && echo 'disable-search+change-prompt(normal )+rebind($normal_keys)' \
