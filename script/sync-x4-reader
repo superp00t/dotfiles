@@ -1,11 +1,24 @@
 #!/usr/bin/env bash
 
+# The UUID of my microSD card
+CARD_UUID="EB7E-BCA3"
+CARD_MOUNTPOINT="/media/xteink"
+# Where da magic of reading happens
 LIBRARY=/mnt/e/Media/Book
+# Nice lockscreen pictures
 WALLPAPERS="/mnt/e/Media/Pictures/Wallpaper/XTEINK x4"
-READER_DRIVE=/media/jjj/2A6F-B160
 
-rsync --delete -av --progress $LIBRARY/Nonfiction/ $READER_DRIVE/Nonfiction
-rsync --delete -av --progress $LIBRARY/Fiction/ $READER_DRIVE/Fiction
-rsync --delete -av --progress $LIBRARY/Technical/ $READER_DRIVE/Technical
+sudo mkdir -p /media/xteink
+sudo chown jjj /media/xteink
+sudo chmod 0666 /media/xteink
 
-rsync --delete -av --progress "$WALLPAPERS"/ $READER_DRIVE/sleep
+# ensure proper sync
+sudo mount -t exfat -o uid=$(id -u),gid=$(id -g) -U $CARD_UUID /media/xteink
+
+rsync --delete -av --progress $LIBRARY/Nonfiction/ $CARD_MOUNTPOINT/Nonfiction
+rsync --delete -av --progress $LIBRARY/Fiction/ $CARD_MOUNTPOINT/Fiction
+rsync --delete -av --progress $LIBRARY/Technical/ $CARD_MOUNTPOINT/Technical
+
+rsync --delete -av --progress "$WALLPAPERS"/ $CARD_MOUNTPOINT/sleep
+
+sudo umount /dev/disk/by-uuid/$CARD_UUID
