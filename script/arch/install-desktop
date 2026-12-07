@@ -48,7 +48,10 @@ sudo pacman -S --needed --noconfirm \
     gnome-keyring \
     flameshot \
     qutebrowser \
-    python-adblock
+    python-adblock \
+    gparted \
+    xorg-xhost \
+    exfatprogs
 
 # keyd must be enabled
 
