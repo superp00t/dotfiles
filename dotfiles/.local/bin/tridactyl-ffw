@@ -27,6 +27,7 @@ normal_keys=$(IFS=,; echo "${used[*]},${ignored[*]}")
 fzf --disabled --layout=reverse --info=hidden --prompt='normal ' \
     --delimiter='\t' --with-nth=2.. \
     --bind "j:down,k:up,g:first,G:last,q:abort" \
+    --bind 'change:first' \
     --bind "$ignore_binds" \
     --bind "i:enable-search+change-prompt(insert )+unbind($normal_keys)" \
     --bind "esc:transform:[[ \$FZF_PROMPT == 'insert ' ]] \
