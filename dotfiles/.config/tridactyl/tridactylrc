@@ -19,7 +19,7 @@ bind N findnext -1
 set findhighlight true
 bind <Escape> composite mode normal ; hidecmdline ; clearsearchhighlight
 
-bind <Space>t tabopen
+bind <Space>t fillcmdline tabnew
 
 " <Space>q to close tab
 bind <Space>q tabclose
