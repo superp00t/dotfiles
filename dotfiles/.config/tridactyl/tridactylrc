@@ -37,6 +37,9 @@ jsb -r tab-switcher.js
 " 2. bind js to <Space>w
 bind <Space>w jsb show_tab_switcher()
 
-" Pretty much the same config of
+" Pretty much the same config of Neovim
 bind <Tab> tabnext
 bind <S-Tab> tabprev
+
+" <leader>dl to download the current url in yt-dlp
+bind <Space>dl composite get_current_url | shellescape | exclaim yt-dlp --cookies-from-browser Firefox --impersonate chrome --no-playlist -P ~/Downloads
