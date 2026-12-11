@@ -19,6 +19,7 @@ sudo pacman -S --needed --noconfirm \
 	base-devel \
     cmake \
     clang \
+    lld \
     mingw-w64-gcc \
 	rsync \
 	keyd \
