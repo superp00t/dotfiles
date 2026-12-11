@@ -52,7 +52,8 @@ sudo pacman -S --needed --noconfirm \
     python-adblock \
     gparted \
     xorg-xhost \
-    exfatprogs
+    exfatprogs \
+    foliate
 
 # keyd must be enabled
 
