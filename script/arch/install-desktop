@@ -101,3 +101,6 @@ install-jank-package demumble https://forge.ikrypto.club/phaneron/demumble-git
 # flatpaks
 
 flatpak install -y com.usebottles.bottles
+
+# tune flatpak security defaults
+flatpak override --user --filesystem=/home/jjj/games com.usebottles.bottles
