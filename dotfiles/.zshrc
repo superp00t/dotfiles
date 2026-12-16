@@ -6,7 +6,9 @@ source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
 
 # enable vim mode
+export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
 bindkey -v
+source /usr/share/zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 
 if [ -d "$HOME/lua-language-server/bin" ]; then
     PATH="$HOME/lua-language-server/bin":$PATH

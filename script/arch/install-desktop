@@ -21,6 +21,7 @@ sudo pacman -S --needed --noconfirm \
     clang \
     lld \
     mingw-w64-gcc \
+    tmux \
 	rsync \
 	keyd \
     foot \
@@ -65,6 +66,7 @@ sudo systemctl restart keyd.service
 # use script/update-yay to install yay or update
 
 yay -S --needed --noconfirm \
+    zsh-vi-mode \
 	minecraft-launcher \
 	mmv \
     ashell-git \
