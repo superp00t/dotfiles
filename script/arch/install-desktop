@@ -55,7 +55,8 @@ sudo pacman -S --needed --noconfirm \
     gparted \
     xorg-xhost \
     exfatprogs \
-    foliate
+    foliate \
+    gamescope
 
 # keyd must be enabled
 
