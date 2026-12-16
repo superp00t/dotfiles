@@ -10,6 +10,7 @@ fi
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 sudo pacman -S --needed --noconfirm \
+    man-db \
     btop \
     sshfs \
 	zsh \
