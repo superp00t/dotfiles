@@ -1,0 +1,5 @@
+window_title: jellyfin-tui
+servers:
+- name: Eigakan
+  quick_connect: true
+  url: http://eiga:50005
