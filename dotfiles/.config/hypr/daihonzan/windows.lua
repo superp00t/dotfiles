@@ -50,3 +50,16 @@ hl.window_rule({
     pin = true,
     border_size = 0,
 })
+
+hl.window_rule({
+    name = 'gamescope-owns-the-screen',
+    match = { class = '^gamescope$' },
+    float = true,
+    size = { 'monitor_w', 'monitor_h' },
+    move = { 0, 0 },
+    suppress_event = 'fullscreen maximize fullscreenoutput',
+    no_anim = true,
+    no_blur = true,
+    no_dim = true,
+    immediate = true,
+})
