@@ -11,7 +11,7 @@ fi
 
 # Inner part: runs inside the terminal
 out=$2
-normal_keys='j,k,g,G,q,i'
+normal_keys='j,k,g,G,q,/'
 
 for _ in $(seq 1 100); do
   addr=$(hyprctl clients -j | jq -r '.[] | select(.class == "window-switcher") | .address')
@@ -21,7 +21,7 @@ done
 [ -n "$addr" ] && hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })"
 
 # Keys with a normal-mode meaning
-used=(j k g G q i)
+used=(j k g G q /)
 # Every other printable key gets swallowed in normal mode
 ignored=(space)
 for c in {a..z} {A..Z} {0..9} '!' '@' '%' '^' '&' '*' '-' '_' '=' '+' '.' '/' '<' '>' '?' '~'; do
@@ -40,8 +40,8 @@ hyprctl clients -j | jq -r '
       --bind 'change:first' \
       --bind "j:down,k:up,g:first,G:last,q:abort" \
       --bind "$ignore_binds" \
-      --bind "i:enable-search+change-prompt(insert )+unbind($normal_keys)" \
-      --bind "esc:transform:[[ \$FZF_PROMPT == 'insert ' ]] \
+      --bind "/:enable-search+change-prompt(search )+unbind($normal_keys)" \
+      --bind "esc:transform:[[ \$FZF_PROMPT == 'search ' ]] \
         && echo 'disable-search+change-prompt(normal )+rebind($normal_keys)' \
         || echo abort" \
 | cut -f1 > "$out"
