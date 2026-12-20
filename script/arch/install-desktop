@@ -69,6 +69,7 @@ sudo systemctl restart keyd.service
 
 yay -S --needed --noconfirm \
     zsh-vi-mode \
+    dz6 \
 	minecraft-launcher \
 	mmv \
     ashell-git \
