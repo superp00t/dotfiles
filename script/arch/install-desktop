@@ -22,6 +22,7 @@ sudo pacman -S --needed --noconfirm \
     clang \
     lld \
     mingw-w64-gcc \
+    timew \
     tmux \
 	rsync \
 	keyd \
