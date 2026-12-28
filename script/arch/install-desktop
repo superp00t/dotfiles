@@ -57,7 +57,10 @@ sudo pacman -S --needed --noconfirm \
     xorg-xhost \
     exfatprogs \
     foliate \
-    gamescope
+    gamescope \
+    obs-studio \
+    v4l2loopback-dkms \
+    v4l2loopback-utils
 
 # keyd must be enabled
 
